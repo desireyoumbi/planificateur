@@ -26,7 +26,7 @@
         <div class="mb-3">
             <label for="password" class="form-label">Mot de passe <span class="required">*</span></label>
             <input type="password" class="form-control @error('password') is-invalid @enderror" 
-                   id="password" name="password" placeholder="Minimum 6 caractères" required>
+                   id="password" name="password" placeholder="Minimum 8 caractères" required>
             @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
 
