@@ -26,7 +26,7 @@ class taskController extends Controller
         // filled : verifier que la requette contient le mot cle seach et que ce mot a une valeur
         if($request->filled('search')){
             $search = $request->search;
-            $request->where(function ($q) use ($search){
+            $query->where(function ($q) use ($search){
                 $q->where('title' , 'LIKE' , "%{$search}%")
                   ->orwhere('description' , 'LIKE' , "%{$search}%") ;
             }
@@ -34,19 +34,19 @@ class taskController extends Controller
 
         }
         if($request->filled('priority')){
-            $request->where('priority' , $request->priority);
+            $query->where('priority' , $request->priority);
         }
 
         if($request->filled('categorie')){
-            $request->where('categorie' , $request->categorie);
+            $query->where('category_id' , $request->categorie);
         }
 
         if($request->filled('status')){
             if($request->status === 'completed'){
-                $request->where('is_completed' , true);
+                $query->where('is_completed' , true);
             }
             elseif($request->status === 'pending'){
-                $request->where('is_completed' , false);
+                $query->where('is_completed' , false);
             }
         }
 
@@ -164,18 +164,18 @@ class taskController extends Controller
                          ->with('success' ,"Tache {$status}");  
     }
 
-    public function exportPdf(){
-        // Seulement les taches de l'utilisateur connecte
-        $contacts = Task::where('user_id', Auth::id())
-                        ->with('categorie')
-                        ->orderBy('created_at' , 'desc')
-                        ->get();
-                        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('contacts.export-pdf', compact('contacts'));
+    // public function exportPdf(){
+    //     // Seulement les taches de l'utilisateur connecte
+    //     $contacts = Task::where('user_id', Auth::id())
+    //                     ->with('categorie')
+    //                     ->orderBy('created_at' , 'desc')
+    //                     ->get();
+    //                     $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('contacts.export-pdf', compact('contacts'));
                         
-                        //$pdf->setPaper([0,0,255.12,155.91]) //  90mm x 55mm en points
+    //                     //$pdf->setPaper([0,0,255.12,155.91]) //  90mm x 55mm en points
                     
-                        return $pdf->download('liste-des-taches.pdf');
-    }
+    //                     return $pdf->download('liste-des-taches.pdf');
+    // }
 
     private function getDailyQuote(){
         $totalQuotes = Quote::count();
